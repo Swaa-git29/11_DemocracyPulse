@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Democracy Pulse â€” India Votes</title>
+    <meta name="description" content="A visual representation of the world's largest democratic exercise.">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="audio-overlay">
+        <h1>DEMOCRACY PULSE</h1>
+        <p>A billion voices. One heartbeat.</p>
+        <button id="start-btn">ENTER EXPERIENCE (Sound On)</button>
+    </div>
+    <div id="bg-image"></div>
+    <div id="bg-overlay"></div>
+    <main id="app-container" class="hidden">
+        <header>
+            <h1>INDIA VOTES 2024</h1>
+            <div id="pulse-indicator">
+                <span class="dot"></span>
+                <span>LIVE PULSE</span>
+            </div>
+        </header>
+        <div class="content-grid">
+            <div class="viz-container">
+                <canvas id="vote-canvas"></canvas>
+                <div class="viz-overlay-text">
+                    <h2>900 MILLION+</h2>
+                    <p>ELIGIBLE VOTERS</p>
+                </div>
+            </div>
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <h3>PHASE 1</h3>
+                    <div class="progress-bar"><div class="fill" style="width: 100%;"></div></div>
+                    <p>102 Constituencies â€¢ Complete</p>
+                </div>
+                <div class="stat-card">
+                    <h3>PHASE 2</h3>
+                    <div class="progress-bar"><div class="fill" style="width: 100%;"></div></div>
+                    <p>89 Constituencies â€¢ Complete</p>
+                </div>
+                <div class="stat-card active-phase">
+                    <h3>PHASE 3</h3>
+                    <div class="progress-bar"><div class="fill" style="width: 65%;"></div></div>
+                    <p>94 Constituencies â€¢ Ongoing</p>
+                </div>
+                <button id="surge-btn">SIMULATE VOTER SURGE</button>
+            </div>
+        </div>
+    </main>
+    <script src="audio-manager.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

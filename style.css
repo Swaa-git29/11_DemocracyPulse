@@ -1,0 +1,53 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Work+Sans:wght@300;400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--saffron:#FF9933;--white:#FFFFFF;--green:#138808;--navy:#000080;
+  --bg:#050505;--font-head:'Teko',sans-serif;--font-body:'Work Sans',sans-serif}
+html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--font-body);overflow-x:hidden}
+#bg-image{position:fixed;inset:0;background:url('bg.png') center/cover no-repeat;z-index:0;
+  filter:grayscale(60%) contrast(120%);transform:scale(1.05);animation:slowZoom 30s infinite alternate}
+@keyframes slowZoom{0%{transform:scale(1.05)}100%{transform:scale(1.15)}}
+#bg-overlay{position:fixed;inset:0;background:linear-gradient(135deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.7) 100%);z-index:1}
+#audio-overlay{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transition:opacity 1s}
+#audio-overlay h1{font-family:var(--font-head);font-size:clamp(48px,8vw,96px);color:var(--saffron);
+  text-shadow:0 0 20px rgba(255,153,51,.5);line-height:1}
+#audio-overlay p{font-size:18px;letter-spacing:4px;margin-bottom:40px;color:rgba(255,255,255,.7)}
+#start-btn{background:transparent;border:2px solid var(--white);color:var(--white);padding:15px 40px;
+  font-family:var(--font-head);font-size:24px;letter-spacing:2px;cursor:pointer;transition:all .3s}
+#start-btn:hover{background:var(--white);color:var(--bg);box-shadow:0 0 20px var(--white)}
+#app-container{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;padding:30px;
+  transition:opacity 1s}
+#app-container.hidden{opacity:0;pointer-events:none}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+header h1{font-family:var(--font-head);font-size:48px;letter-spacing:2px;background:linear-gradient(to right,var(--saffron),var(--white),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#pulse-indicator{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:20px;letter-spacing:2px;color:var(--green)}
+.dot{width:12px;height:12px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);
+  animation:pulseBeat 1s infinite}
+@keyframes pulseBeat{0%{transform:scale(1);opacity:1}100%{transform:scale(2);opacity:0}}
+.content-grid{display:grid;grid-template-columns:2fr 1fr;gap:30px;flex:1;min-height:0}
+.viz-container{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#vote-canvas{position:absolute;inset:0;width:100%;height:100%}
+.viz-overlay-text{position:absolute;text-align:center;pointer-events:none;z-index:5}
+.viz-overlay-text h2{font-family:var(--font-head);font-size:clamp(60px,6vw,100px);color:var(--white);
+  text-shadow:0 10px 30px rgba(0,0,0,.8);line-height:1}
+.viz-overlay-text p{font-size:16px;letter-spacing:4px;color:var(--saffron)}
+.stats-panel{display:flex;flex-direction:column;gap:20px;overflow-y:auto}
+.stat-card{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);padding:20px;border-radius:8px;
+  backdrop-filter:blur(5px);transition:all .3s}
+.stat-card.active-phase{border-color:var(--saffron);box-shadow:inset 0 0 20px rgba(255,153,51,.1)}
+.stat-card h3{font-family:var(--font-head);font-size:28px;letter-spacing:1px;margin-bottom:10px}
+.progress-bar{width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--green))}
+.stat-card p{font-size:12px;color:rgba(255,255,255,.6)}
+#surge-btn{margin-top:auto;background:var(--saffron);border:none;color:#000;padding:15px;
+  font-family:var(--font-head);font-size:24px;cursor:pointer;border-radius:8px;transition:all .3s}
+#surge-btn:hover{background:#ffaa44;transform:translateY(-2px);box-shadow:0 10px 20px rgba(255,153,51,.3)}
+#surge-btn:active{transform:translateY(0)}
+@media(max-width:900px){
+  .content-grid{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  header{flex-direction:column;align-items:flex-start;gap:10px}
+  .viz-container{min-height:300px}
+}
+
